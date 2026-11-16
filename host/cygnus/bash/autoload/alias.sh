@@ -173,3 +173,6 @@ alias homm='cd "$HOME/games/homm" && gamescope -f -w 800 -h 600 -W 1920 -H 1080 
 
 # list models in sorted order, preserving header at the top
 alias ollama-list='ollama list | (read -r h; echo "$h"; sort)'
+
+# a different folder for the account from SMC
+alias claude-work='CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude'
