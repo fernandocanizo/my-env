@@ -9,6 +9,14 @@ hl.window_rule({
   tile = true,
 })
 
+-- Tile the main Steam window in hy3; keep Friends List and dialogs floating.
+hl.window_rule({
+  name = "steam-main-tiled",
+  match = { class = "steam", initial_title = "Steam" },
+  float = false,
+  tile = true,
+})
+
 -- Large centered modal for btop launched from waybar load average.
 hl.window_rule({
   name = "btop-modal-float",
