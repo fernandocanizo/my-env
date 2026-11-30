@@ -1,3 +1,8 @@
+# Point Gentle-AI to the `main` branch
+# Useful to test stuff not released yet
+# Disabled cause they have problems when running against gentle-pi:main
+# -e git:github.com/MasuRii/pi-tool-display \
+# -e git:github.com/Whamp/pi-token-burden \
 alias pi-main='pi \
   --no-extensions \
   --no-skills \
@@ -30,6 +35,3 @@ _pi_mmm_app() (
 alias budget='_pi_mmm_app budget'
 alias fasting='_pi_mmm_app fasting'
 
-# Disabled cause they have problems when running against gentle-pi:main
-# -e git:github.com/MasuRii/pi-tool-display \
-# -e git:github.com/Whamp/pi-token-burden \
