@@ -10,7 +10,6 @@ ga() {
   local wt_path="../${base}--${branch}"
 
   git worktree add -b "$branch" "$wt_path"
-  mise trust "$wt_path"
   cd "$wt_path"
 }
 

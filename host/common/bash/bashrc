@@ -8,7 +8,7 @@
 #      - Includes: GBT prompt, eternal history, ssh-agent, etc.
 #   4. Consolidated aliases (from host/<hostname>/bash/alias.sh)
 #   5. Functions (host/common/bash/functions/*)
-#   6. Omarchy init: mise, zoxide, fzf (starship explicitly dropped)
+#   6. Shell init: zoxide, fzf (starship explicitly dropped)
 #   7. User extras: fnm, fastfetch (login shells only)
 
 # If not running interactively, don't do anything
@@ -51,11 +51,7 @@ for f in "$HOME/.my-env/host/common/bash/functions/"*; do
   [[ -f "$f" ]] && source "$f"
 done
 
-# --- 6. Omarchy init (mise, zoxide, fzf; starship dropped) ---
-if command -v mise &> /dev/null; then
-  eval "$(mise activate bash)"
-fi
-
+# --- 6. Shell init (zoxide, fzf; starship dropped) ---
 if command -v zoxide &> /dev/null; then
   eval "$(zoxide init bash)"
 fi
@@ -66,7 +62,9 @@ if command -v fzf &> /dev/null; then
 fi
 
 # --- 7. User extras ---
-eval "$(fnm env --use-on-cd --shell bash)"
+if command -v fnm &> /dev/null; then
+  eval "$(fnm env --use-on-cd --shell bash)"
+fi
 
 # readline config
 [[ -f "$HOME/.my-env/host/common/bash/inputrc" ]] && bind -f "$HOME/.my-env/host/common/bash/inputrc"

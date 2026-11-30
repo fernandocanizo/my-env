@@ -3,33 +3,16 @@
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 
-# fnm owns Node, without dropping existing mise exclusions or duplicating entries.
+# Remove inherited mise paths/markers without losing unrelated PATH entries.
 ROOT="$root" bash --noprofile --norc <<'BASH'
 set -euo pipefail
-fnm() { :; }
-unset MISE_DISABLE_TOOLS
-source "$ROOT/host/common/bash/autoload/fnm.sh"
-[[ "$MISE_DISABLE_TOOLS" == node ]]
-export MISE_DISABLE_TOOLS=python,ruby
-source "$ROOT/host/common/bash/autoload/fnm.sh"
-[[ "$MISE_DISABLE_TOOLS" == python,ruby,node ]]
-source "$ROOT/host/common/bash/autoload/fnm.sh"
-[[ "$MISE_DISABLE_TOOLS" == python,ruby,node ]]
-BASH
-
-# Machines without fnm retain mise's existing configuration.
-ROOT="$root" bash --noprofile --norc <<'BASH'
-set -euo pipefail
-command() {
-  if [[ "$*" == '-v fnm' ]]; then return 1; fi
-  builtin command "$@"
-}
-unset MISE_DISABLE_TOOLS
-source "$ROOT/host/common/bash/autoload/fnm.sh"
-[[ ! ${MISE_DISABLE_TOOLS+x} ]]
-export MISE_DISABLE_TOOLS=python
-source "$ROOT/host/common/bash/autoload/fnm.sh"
-[[ "$MISE_DISABLE_TOOLS" == python ]]
+export HOME=/test-home PATH=/test-home/.local/share/mise/shims:/usr/bin:/test-home/.local/share/mise/installs/node/old/bin:/keep/bin
+export MISE_SHELL=bash __MISE_SESSION=stale MISE_DISABLE_TOOLS=node
+source "$ROOT/host/cygnus/bash/autoload/path.sh"
+[[ "$PATH" == /test-home/.local/share/omarchy/bin:/usr/bin:/keep/bin:/test-home/.local/bin:/test-home/bin/public:/test-home/bin/private ]]
+[[ ! ${MISE_SHELL+x} && ! ${__MISE_SESSION+x} && ! ${MISE_DISABLE_TOOLS+x} ]]
+# Bash startup must not activate mise or source the removed exclusion snippet.
+! grep -Eq 'mise activate|autoload/fnm.sh' "$ROOT/host/common/bash/bashrc"
 BASH
 
 # Preserve the live bashrc's app paths and Gentle AI launcher precedence.
@@ -50,4 +33,4 @@ export PATH=/test-home/.opencode/bin:/test-home/.gentle-ai/bin:/usr/bin
 for file in "$ROOT"/host/cygnus/bash/autoload/9*.sh; do source "$file"; done
 [[ "$PATH" == /test-home/.gentle-ai/bin:/test-home/.opencode/bin:/usr/bin ]]
 BASH
-printf '%s\n' 'PASS: fnm ownership, mise fallback, pnpm reuse, and launcher precedence'
+printf '%s\n' 'PASS: mise-free startup/PATH, pnpm reuse, and launcher precedence'
