@@ -15,6 +15,35 @@ source "$ROOT/host/cygnus/bash/autoload/path.sh"
 ! grep -Eq 'mise activate|autoload/fnm.sh' "$ROOT/host/common/bash/bashrc"
 BASH
 
+# cd and zd share smart navigation and Node switching, without fnm's cd alias.
+ROOT="$root" bash --noprofile --norc <<'BASH'
+set -eo pipefail
+fixture=$(mktemp -d)
+trap 'command rm -rf "$fixture"' EXIT
+mkdir -p "$fixture/plain" "$fixture/node-project"
+zoxide() { :; }
+z() { [[ "$1" == rocky ]] && builtin cd "$fixture/node-project"; }
+fnm() { printf '%s:%s\n' "$PWD" "$*" >> "$fixture/fnm-calls"; }
+export TERM=xterm COLUMNS=80
+source "$ROOT/host/cygnus/bash/autoload/alias.sh"
+shopt -s expand_aliases
+[[ $(alias cd) == "alias cd='zd'" ]]
+! grep -q -- '--use-on-cd' "$ROOT/host/common/bash/bashrc"
+for marker in .node-version .nvmrc package.json; do
+  touch "$fixture/node-project/$marker"
+  cd "$fixture/plain"
+  cd rocky >/dev/null
+  [[ "$PWD" == "$fixture/node-project" ]]
+  command rm "$fixture/node-project/$marker"
+done
+[[ $(wc -l < "$fixture/fnm-calls") == 3 ]]
+grep -q ':use --silent-if-unchanged$' "$fixture/fnm-calls"
+zd "$fixture/plain"
+if cd nonexistent-smart-query >/dev/null 2>&1; then exit 1; fi
+[[ "$PWD" == "$fixture/plain" ]]
+[[ $(wc -l < "$fixture/fnm-calls") == 3 ]]
+BASH
+
 # Preserve the live bashrc's app paths and Gentle AI launcher precedence.
 ROOT="$root" bash --noprofile --norc <<'BASH'
 set -euo pipefail
@@ -33,4 +62,4 @@ export PATH=/test-home/.opencode/bin:/test-home/.gentle-ai/bin:/usr/bin
 for file in "$ROOT"/host/cygnus/bash/autoload/9*.sh; do source "$file"; done
 [[ "$PATH" == /test-home/.gentle-ai/bin:/test-home/.opencode/bin:/usr/bin ]]
 BASH
-printf '%s\n' 'PASS: mise-free startup/PATH, pnpm reuse, and launcher precedence'
+printf '%s\n' 'PASS: mise-free startup/PATH, cd/zd Node switching, pnpm reuse, and launcher precedence'

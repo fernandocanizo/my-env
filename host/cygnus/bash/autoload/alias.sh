@@ -22,6 +22,11 @@ if command -v zoxide &> /dev/null; then
       printf "\U000F17A9 "
       pwd
     fi
+
+    # Preserve Node auto-switching without fnm replacing the cd alias.
+    if command -v fnm &>/dev/null && [[ -f .node-version || -f .nvmrc || -f package.json ]]; then
+      fnm use --silent-if-unchanged
+    fi
   }
 fi
 
