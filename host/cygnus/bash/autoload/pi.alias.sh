@@ -17,6 +17,19 @@ alias pi-main='pi \
   -e npm:pi-btw \
   -e npm:pi-mcp-adapter'
 
+# Focused mmm apps: keep the caller's directory and forward extra Pi options.
+_pi_mmm_app() (
+  local app=$1
+  local name=$1
+  shift
+  cd "$HOME/Dropbox/mind-my-mind1" || echo "Couldn't find mmm folder" && exit 1
+  command pi --name "$name" --no-extensions --no-skills --no-prompt-templates \
+    -e ".pi/extensions/$app.ts" "$@"
+)
+
+alias budget='_pi_mmm_app budget'
+alias fasting='_pi_mmm_app fasting'
+
 # Disabled cause they have problems when running against gentle-pi:main
 # -e git:github.com/MasuRii/pi-tool-display \
 # -e git:github.com/Whamp/pi-token-burden \
