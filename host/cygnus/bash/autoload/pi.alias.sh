@@ -24,10 +24,14 @@ alias pi-main='pi \
 
 # Focused mmm apps: keep the caller's directory and forward extra Pi options.
 _pi_mmm_app() (
+  local mmmFolder="$HOME/Dropbox/mind-my-mind"
   local app=$1
   local name=$1
   shift
-  cd "$HOME/Dropbox/mind-my-mind1" || echo "Couldn't find mmm folder" && exit 1
+  builtin cd "$mmmFolder" || {
+    echo "Missing mmm folder"
+    return 1
+  }
   command pi --name "$name" --no-extensions --no-skills --no-prompt-templates \
     -e ".pi/extensions/$app.ts" "$@"
 )
