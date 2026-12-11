@@ -54,6 +54,7 @@ alias utgz='tar zxvf'
 alias tgz='tar zcvf'
 
 # functional aliases
+alias gsd='"$HOME/.local/share/gentle-shell-gpui-release/gentle-shell-gpui"'
 
 # pass aliases
 alias pim='pass insert -m '
