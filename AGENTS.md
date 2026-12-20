@@ -17,6 +17,8 @@ Keep this file short. For the repository map and conventions, see [`doc/reposito
 
 ## Working guidelines
 
+- Edit personal configuration in this checkout. Link the tracked source to its live path; keep vendor defaults untouched.
+- Quattro Lua: run `bash tests/quattro-lua.sh` before delivery; fix LuaLS errors and warnings. After changing live Hyprland config, run `hyprctl reload` and require empty `hyprctl configerrors` output. See the [Quattro link map](doc/repository-map.md#omarchy-quattro-overrides).
 - Prefer adding shared behavior under `host/common/`; only put machine-specific values under `host/<hostname>/`.
 - Keep shell snippets defensive: commands may run on minimal machines or servers where optional programs are missing.
 - Test installer changes with the default dry run before using `--write`.

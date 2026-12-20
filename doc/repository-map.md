@@ -45,6 +45,19 @@ The installer records the checkout path in `~/.envFolder`, links universal dotfi
 
 The installer uses hard links for files and symlinks for directories. Existing files are skipped unless already linked or `--force` is supplied. Stale symlinks are replaced.
 
+## Omarchy Quattro overrides
+
+Keep Quattro's packaged bootstrap and link these individual user files; do not relink the parked Omarchy 3 Hyprland directory over the live one. These links are managed separately from `./install`.
+
+| Checkout source | Live symlink |
+| --- | --- |
+| `display/wayland/hypr/quattro/bindings.lua` | `~/.config/hypr/bindings.lua` |
+| `display/wayland/omarchy/shell.json` | `~/.config/omarchy/shell.json` |
+
+Edit the checkout sources. If an Omarchy UI action or upgrade writes configuration, verify that the live paths still resolve to the checkout before editing again. Use `omarchy debug idle 0` to check the running idle values.
+
+Run `bash tests/quattro-lua.sh` for LuaLS errors and warnings. The check uses Hyprland's packaged stubs and the available `lua-language-server` (on `PATH`, installed by Mason, or specified by `LUA_LANGUAGE_SERVER`). Open `display/wayland/hypr/quattro/` as the LuaLS workspace in an editor to pick up the same types. The check excludes the parked Omarchy 3 modules.
+
 ## Current caveats
 
 - README and older notes may describe the pre-refactor layout; prefer this document plus the current `install` script.
