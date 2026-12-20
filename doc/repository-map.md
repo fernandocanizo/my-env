@@ -55,6 +55,9 @@ Keep Quattro's packaged bootstrap and link these individual user files; do not r
 | `display/wayland/hypr/quattro/looknfeel.lua` | `~/.config/hypr/looknfeel.lua` |
 | `display/wayland/omarchy/shell.json` | `~/.config/omarchy/shell.json` |
 | `display/wayland/omarchy/mimeapps.list` | `~/.config/mimeapps.list` |
+| `display/wayland/omarchy/plugins/flc.clock/` | `~/.config/omarchy/plugins/flc.clock` |
+
+The `flc.clock` widget subclasses the packaged Omarchy clock to fix the timestamp in Argentine Spanish and disable format cycling. On a shell upgrade, verify the widget still loads with `omarchy agent look plugin display/wayland/omarchy/plugins/flc.clock`.
 
 To change the browser without replacing the live MIME symlink, run `XDG_CONFIG_HOME="$PWD/display/wayland/omarchy" omarchy default browser <browser>` from the checkout root. Leave `~/.config/hyprland-mimeapps.list` in place: its HTTP(S) entries route links to Omarchy, which launches the browser selected in `mimeapps.list`.
 

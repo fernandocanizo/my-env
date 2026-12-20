@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "flc.clock",
+  "name": "Fixed-format clock",
+  "version": "1.0.0",
+  "author": "flc",
+  "description": "Omarchy clock with a fixed Argentine Spanish timestamp",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Clock.qml" },
+  "barWidget": {
+    "displayName": "Fixed-format clock",
+    "description": "Argentine Spanish timestamp with the Omarchy calendar",
+    "category": "Time",
+    "allowMultiple": false
+  },
+  "omarchy": { "clonedFrom": "omarchy.clock" }
+}

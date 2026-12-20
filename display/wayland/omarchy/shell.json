@@ -72,9 +72,8 @@
           "id": "omarchy.power"
         },
         {
+          "id": "flc.clock",
           "format": "dddd yyyy-MM-dd HH:mm:ss",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
         }
       ]
