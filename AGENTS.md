@@ -22,4 +22,5 @@ Keep this file short. For the repository map and conventions, see [`doc/reposito
 - Prefer adding shared behavior under `host/common/`; only put machine-specific values under `host/<hostname>/`.
 - Keep shell snippets defensive: commands may run on minimal machines or servers where optional programs are missing.
 - Test installer changes with the default dry run before using `--write`.
+- When suggesting a commit message for changes in this repo, write it to `commit-msg.txt` at the repo root. The file is Git-ignored; leave committing to the user unless asked.
 - Do not touch untracked scratch/local folders unless explicitly asked.
