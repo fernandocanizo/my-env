@@ -58,8 +58,9 @@ Keep Quattro's packaged bootstrap and link these individual user files; do not r
 | `display/wayland/omarchy/plugins/flc.clock/` | `~/.config/omarchy/plugins/flc.clock` |
 | `display/wayland/omarchy/plugins/flc.weather/` | `~/.config/omarchy/plugins/flc.weather` |
 | `display/wayland/omarchy/bar/system-stats.py` | `~/.config/omarchy/bar/system-stats.py` |
+| `display/wayland/omarchy/bar/ip-address.py` | `~/.config/omarchy/bar/ip-address.py` |
 
-The `flc.system-stats` command widget reads local load, memory, `/` disk space, and CPU temperature every five seconds. Test its output with `python3 display/wayland/omarchy/bar/system-stats.py`. It does not collect IP addresses or contact the network.
+The `flc.system-stats` command widget reads local load, memory, `/` disk space, and CPU temperature every five seconds. Test its output with `python3 display/wayland/omarchy/bar/system-stats.py`. It does not collect IP addresses or contact the network. Separate `flc.local-ip` and `flc.public-ip` widgets use `ip-address.py`: local IP comes from the routing table every 10 seconds, while public IP is retrieved over HTTPS from `ifconfig.me` every five minutes. An unavailable address displays as a dash.
 
 The `flc.clock` widget subclasses the packaged Omarchy clock to fix the timestamp in Argentine Spanish and disable format cycling. The `flc.weather` widget hosts the packaged weather panel so the icon and temperature share its location, units, and refresh. After a shell upgrade, preview these widgets with `omarchy agent look plugin <source-directory>`.
 
