@@ -57,6 +57,9 @@ Keep Quattro's packaged bootstrap and link these individual user files; do not r
 | `display/wayland/omarchy/mimeapps.list` | `~/.config/mimeapps.list` |
 | `display/wayland/omarchy/plugins/flc.clock/` | `~/.config/omarchy/plugins/flc.clock` |
 | `display/wayland/omarchy/plugins/flc.weather/` | `~/.config/omarchy/plugins/flc.weather` |
+| `display/wayland/omarchy/bar/system-stats.py` | `~/.config/omarchy/bar/system-stats.py` |
+
+The `flc.system-stats` command widget reads local load, memory, `/` disk space, and CPU temperature every five seconds. Test its output with `python3 display/wayland/omarchy/bar/system-stats.py`. It does not collect IP addresses or contact the network.
 
 The `flc.clock` widget subclasses the packaged Omarchy clock to fix the timestamp in Argentine Spanish and disable format cycling. The `flc.weather` widget hosts the packaged weather panel so the icon and temperature share its location, units, and refresh. After a shell upgrade, preview these widgets with `omarchy agent look plugin <source-directory>`.
 

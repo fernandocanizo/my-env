@@ -35,6 +35,13 @@
         },
         {
           "id": "omarchy.workspaces"
+        },
+        {
+          "id": "flc.system-stats",
+          "type": "command",
+          "exec": "python3 -I \"${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/bar/system-stats.py\"",
+          "interval": 5,
+          "onClick": "omarchy-launch-tui btop"
         }
       ],
       "right": [
