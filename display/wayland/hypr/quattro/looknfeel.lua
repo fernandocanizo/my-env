@@ -39,7 +39,11 @@ local inactive_text = rgb(contrasting_text(surface, palette.foreground))
 
 -- Use native Hyprland groups as the tab strip, with no automatic splits.
 hl.config({
-  general = { layout = "monocle" },
+  general = {
+    layout = "monocle",
+    gaps_in = 0,
+    gaps_out = 0,
+  },
   group = {
     auto_group = false, -- Group by destination workspace, not by focused window.
     groupbar = {
