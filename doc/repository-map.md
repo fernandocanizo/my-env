@@ -52,6 +52,7 @@ Keep Quattro's packaged bootstrap and link these individual user files; do not r
 | Checkout source | Live symlink |
 | --- | --- |
 | `display/wayland/hypr/quattro/bindings.lua` | `~/.config/hypr/bindings.lua` |
+| `display/wayland/hypr/quattro/looknfeel.lua` | `~/.config/hypr/looknfeel.lua` |
 | `display/wayland/omarchy/shell.json` | `~/.config/omarchy/shell.json` |
 
 Edit the checkout sources. If an Omarchy UI action or upgrade writes configuration, verify that the live paths still resolve to the checkout before editing again. Use `omarchy debug idle 0` to check the running idle values.

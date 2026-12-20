@@ -1,4 +1,9 @@
 -- Personal bindings loaded by Quattro after its stock bindings.
+
+-- Do not cycle back into automatic tiling. Explicit splits will get their own bindings.
+for _, keys in ipairs({ "SUPER + J", "SUPER + L", "SUPER + ALT + L", "XF86Display" }) do
+  hl.unbind(keys)
+end
 local function cycle_workspace_windows(step)
   return function()
     local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
