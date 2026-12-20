@@ -1,5 +1,8 @@
 -- Personal bindings loaded by Quattro after its stock bindings.
 
+o.rebind("SUPER + SPACE", "Apps", { ipc = "omarchy.dock.apps" })
+o.rebind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
+
 -- Do not cycle back into automatic tiling. Explicit splits will get their own bindings.
 for _, keys in ipairs({ "SUPER + J", "SUPER + L", "SUPER + ALT + L", "XF86Display" }) do
   hl.unbind(keys)
