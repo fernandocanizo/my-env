@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "flc.weather",
+  "name": "Weather with temperature",
+  "version": "1.0.0",
+  "author": "flc",
+  "description": "Current air temperature beside the stock weather icon",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Weather.qml" },
+  "barWidget": {
+    "displayName": "Weather with temperature",
+    "description": "Current air temperature and the Omarchy weather panel",
+    "category": "Info",
+    "allowMultiple": false,
+    "settingsForm": "weatherSettings"
+  },
+  "omarchy": { "clonedFrom": "omarchy.weather" }
+}
