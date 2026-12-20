@@ -94,7 +94,8 @@
       "cliamp",
       "Game Vibes"
     ],
-    "position": "bottom"
+    "position": "bottom",
+    "visibility": "off"
   },
   "idle": {
     "lock": 1800,
