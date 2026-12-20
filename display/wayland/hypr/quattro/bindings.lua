@@ -3,6 +3,10 @@
 o.rebind("SUPER + SPACE", "Apps", { ipc = "omarchy.dock.apps" })
 o.rebind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
 
+hl.unbind("PRINT")
+hl.unbind("SUPER + CTRL + ALT + C")
+o.rebind("CTRL + PRINT", "Screenshot (edit before saving)", "omarchy-capture-screenshot --editor overlay")
+
 -- Do not cycle back into automatic tiling. Explicit splits will get their own bindings.
 for _, keys in ipairs({ "SUPER + J", "SUPER + L", "SUPER + ALT + L", "XF86Display" }) do
   hl.unbind(keys)
