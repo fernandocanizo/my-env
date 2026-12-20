@@ -2,14 +2,7 @@
   "bar": {
     "background": "opaque",
     "layout": {
-      "center": [
-        {
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
-          "verticalFormat": "HH\n—\nmm"
-        }
-      ],
+      "center": [],
       "centerBegin": [
         {
           "id": "omarchy.indicators"
@@ -77,6 +70,12 @@
         },
         {
           "id": "omarchy.power"
+        },
+        {
+          "format": "dddd yyyy-MM-dd HH:mm:ss",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
         }
       ]
     },
