@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "none",
+    "background": "opaque",
     "layout": {
       "center": [
         {
@@ -80,7 +80,7 @@
         }
       ]
     },
-    "position": "top"
+    "position": "bottom"
   },
   "dock": {
     "background": "auto",
