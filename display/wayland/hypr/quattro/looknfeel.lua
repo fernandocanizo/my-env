@@ -68,6 +68,12 @@ hl.config({
   },
 })
 
+-- Enlarge Omarchy's standard modals without resizing unrelated floating windows.
+hl.window_rule({
+  match = { tag = "floating-window" },
+  size = { "monitor_w*0.8", "monitor_h*0.8" },
+})
+
 ---@param window HL.Window|nil
 local function tab_window(window)
   if not window or not window.mapped or window.floating or window.pinned then return end
