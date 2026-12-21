@@ -1,0 +1,17 @@
+[Unit]
+Description=FreeLLMAPI local model gateway
+
+[Container]
+Image=ghcr.io/tashfeenahmed/freellmapi:v0.16.79
+PublishPort=127.0.0.1:3001:3001
+Environment=NODE_ENV=production PORT=3001 FREELLMAPI_HOST_BIND=127.0.0.1
+EnvironmentFile=%h/.config/freellmapi/router.env
+Volume=freellmapi-data:/app/server/data
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target
