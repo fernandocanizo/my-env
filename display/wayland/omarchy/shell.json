@@ -39,6 +39,7 @@
         {
           "id": "flc.system-stats",
           "type": "command",
+          "fontSize": 16,
           "exec": "python3 -I \"${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/bar/system-stats.py\"",
           "interval": 5,
           "onClick": "omarchy-launch-tui btop"
@@ -46,6 +47,7 @@
         {
           "id": "flc.local-ip",
           "type": "command",
+          "fontSize": 16,
           "text": "󰌗 —",
           "tooltip": "Local IP: unavailable",
           "exec": "python3 -I \"${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/bar/ip-address.py\" local",
@@ -54,6 +56,7 @@
         {
           "id": "flc.public-ip",
           "type": "command",
+          "fontSize": 16,
           "text": "󰖟 —",
           "tooltip": "Public IP (ifconfig.me): unavailable",
           "exec": "python3 -I \"${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/bar/ip-address.py\" public",

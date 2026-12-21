@@ -1,0 +1,7 @@
+# This personal override applies to every Omarchy theme.
+[font]
+body = 16
+
+[bar]
+size-horizontal = 32
+icon-font = 16
