@@ -12,6 +12,40 @@ for _, keys in ipairs({ "SUPER + J", "SUPER + L", "SUPER + ALT + L", "XF86Displa
   hl.unbind(keys)
 end
 
+-- Keep Quattro's per-monitor workspace slots, but move just the focused tab.
+o.move_tab_to_workspace = {}
+local function move_tab_to_workspace(slot, follow)
+  local move = o.workspaces.move_window(slot, follow)
+  return function()
+    local window = hl.get_active_window()
+    local monitor = hl.get_active_monitor()
+    local workspace = window and window.workspace
+    if not window or not monitor or not workspace or window.pinned
+        or workspace.id == o.workspaces.workspace_id(monitor, slot) then return end
+
+    local group = window.group
+    if group and group.size > 1 then
+      group:remove(window)
+      local active, remaining = hl.get_active_window(), window.group
+      -- Never move another window or a whole group if detaching did not work.
+      if not active or active.address ~= window.address or (remaining and remaining.size > 1) then return end
+    end
+    move()
+  end
+end
+
+-- Restore Omarchy 3: Shift stays here, Shift+Alt follows the moved window.
+for slot = 1, 10 do
+  local key = "code:" .. tostring(slot + 9)
+  local stay = move_tab_to_workspace(slot, false)
+  local follow = move_tab_to_workspace(slot, true)
+  o.move_tab_to_workspace[slot] = { stay = stay, follow = follow }
+  o.bind_expressions[stay] = "o.move_tab_to_workspace[" .. slot .. "].stay"
+  o.bind_expressions[follow] = "o.move_tab_to_workspace[" .. slot .. "].follow"
+  o.rebind("SUPER + SHIFT + " .. key, "Move focused window silently to workspace " .. slot, stay)
+  o.rebind("SUPER + SHIFT + ALT + " .. key, "Move focused window to workspace " .. slot .. " and follow", follow)
+end
+
 ---@param window HL.Window
 local function focus_tab(window)
   local group = window.group
