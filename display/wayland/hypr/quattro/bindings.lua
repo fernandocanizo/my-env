@@ -3,6 +3,14 @@
 o.rebind("SUPER + SPACE", "Apps", { ipc = "omarchy.dock.apps" })
 o.rebind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
 
+-- Remove Quattro's window resizing shortcuts and restore Omarchy 3 scratchpad keys.
+for _, modifiers in ipairs({ "", "SHIFT + ", "ALT + ", "SHIFT + ALT + ", "CTRL + ", "CTRL + SHIFT + " }) do
+  hl.unbind("SUPER + " .. modifiers .. "code:20")
+  hl.unbind("SUPER + " .. modifiers .. "code:21")
+end
+hl.unbind("SUPER + mouse:273")
+hl.bind("SUPER + code:20", hl.dsp.workspace.toggle_special("scratchpad"), { description = "Toggle scratchpad" })
+
 hl.unbind("PRINT")
 hl.unbind("SUPER + CTRL + ALT + C")
 o.rebind("CTRL + PRINT", "Screenshot (edit before saving)", "omarchy-capture-screenshot --editor overlay")
@@ -10,6 +18,31 @@ o.rebind("CTRL + PRINT", "Screenshot (edit before saving)", "omarchy-capture-scr
 -- Do not cycle back into automatic tiling. Explicit splits will get their own bindings.
 for _, keys in ipairs({ "SUPER + J", "SUPER + L", "SUPER + ALT + L", "XF86Display" }) do
   hl.unbind(keys)
+end
+
+-- Hyprland moves the whole group unless the focused tab is detached first.
+---@param window HL.Window
+local function detach_focused_tab(window)
+  local group = window.group
+  if not group or group.size <= 1 then return true end
+
+  group:remove(window)
+  local active, remaining = hl.get_active_window(), window.group
+  return active ~= nil and active.address == window.address and (not remaining or remaining.size <= 1)
+end
+
+local scratchpad = "special:scratchpad"
+function o.move_tab_to_scratchpad()
+  local window = hl.get_active_window()
+  local workspace = window and window.workspace
+  if not window or not workspace or window.pinned or workspace.name == scratchpad then return end
+  if not detach_focused_tab(window) then return end
+  hl.dispatch(hl.dsp.window.move({ window = window, workspace = scratchpad, follow = false }))
+end
+
+o.bind_expressions[o.move_tab_to_scratchpad] = "o.move_tab_to_scratchpad"
+for _, keys in ipairs({ "SUPER + SHIFT + code:20", "SUPER + ALT + S" }) do
+  o.rebind(keys, "Move focused window to scratchpad", o.move_tab_to_scratchpad)
 end
 
 -- Keep Quattro's per-monitor workspace slots, but move just the focused tab.
@@ -23,14 +56,7 @@ local function move_tab_to_workspace(slot, follow)
     if not window or not monitor or not workspace or window.pinned
         or workspace.id == o.workspaces.workspace_id(monitor, slot) then return end
 
-    local group = window.group
-    if group and group.size > 1 then
-      group:remove(window)
-      local active, remaining = hl.get_active_window(), window.group
-      -- Never move another window or a whole group if detaching did not work.
-      if not active or active.address ~= window.address or (remaining and remaining.size > 1) then return end
-    end
-    move()
+    if detach_focused_tab(window) then move() end
   end
 end
 

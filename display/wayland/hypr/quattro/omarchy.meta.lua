@@ -9,6 +9,7 @@
 ---@field rebind fun(keys: string, description: string, dispatcher: fun()|HL.Dispatcher|string, options?: table)
 ---@field workspaces OmarchyWorkspaces
 ---@field move_tab_to_workspace table<integer, {stay: fun(), follow: fun()}>
+---@field move_tab_to_scratchpad fun()
 ---@field bind_expressions table<fun(), string>
 ---@type OmarchyBindings
 o = {
@@ -18,5 +19,6 @@ o = {
     move_window = function(_, _) return function() end end,
   },
   move_tab_to_workspace = {},
+  move_tab_to_scratchpad = function() end,
   bind_expressions = {},
 }

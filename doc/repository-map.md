@@ -52,6 +52,7 @@ Keep Quattro's packaged bootstrap and link these individual user files; do not r
 | Checkout source | Live symlink |
 | --- | --- |
 | `display/wayland/hypr/quattro/bindings.lua` | `~/.config/hypr/bindings.lua` |
+| `display/wayland/hypr/quattro/input.lua` | `~/.config/hypr/input.lua` |
 | `display/wayland/hypr/quattro/looknfeel.lua` | `~/.config/hypr/looknfeel.lua` |
 | `display/wayland/omarchy/shell.json` | `~/.config/omarchy/shell.json` |
 | `display/wayland/omarchy/shell.toml` | `~/.config/omarchy/shell.toml` |
