@@ -114,10 +114,6 @@ alias dir='\ls -l --color=always | grep -E "^d"'
 # not ls, but for ls-ing: see octal permissions on files
 alias lsmode='find . -printf "%m %p n\n"'
 
-
-# --- bat / cat ---
-alias cat='bat --style header --style snip --style changes --style header'
-
 # --- grep ---
 alias egrep='ugrep -E --color=auto'
 alias fgrep='ugrep -F --color=auto'
